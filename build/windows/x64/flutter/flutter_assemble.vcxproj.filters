@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\dell\Documents\smart_health_app\build\windows\x64\CMakeFiles\a2d9788da3cd87dc59cdeaeebf15effb\flutter_windows.dll.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\dell\Documents\smart_health_app\build\windows\x64\CMakeFiles\d9d09c934f16bc94b9589269e68c2e62\flutter_assemble.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\dell\Documents\smart_health_app\windows\flutter\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\dell\Documents\smart_health_app\build\windows\x64\flutter\CMakeFiles\flutter_assemble" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{B96B7B05-39BC-3DFF-8D90-AEC4269CCC27}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

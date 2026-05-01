@@ -14,11 +14,13 @@ let nextUserId = 1;
 let nextClaimId = 1;
 
 // Routes
-app.get('/api/v1/health', (req, res) => {
+const router = express.Router();
+
+router.get('/health', (req, res) => {
   res.json({ success: true, message: 'Backend is working!' });
 });
 
-app.post('/api/v1/auth/register', (req, res) => {
+router.post('/auth/register', (req, res) => {
   const { fullName, email, password, phone, idNumber, medicalAidNumber } = req.body;
 
   const newUser = {
@@ -51,7 +53,7 @@ app.post('/api/v1/auth/register', (req, res) => {
   });
 });
 
-app.post('/api/v1/auth/login', (req, res) => {
+router.post('/auth/login', (req, res) => {
   const { email, password } = req.body;
 
   const user = users.find(u => u.email === email);
@@ -69,13 +71,12 @@ app.post('/api/v1/auth/login', (req, res) => {
   }
 });
 
-app.get('/api/v1/auth/me', (req, res) => {
+router.get('/auth/me', (req, res) => {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.json({ success: false, message: 'No token provided' });
   }
 
-  // Return mock user data for testing
   res.json({
     success: true,
     data: {
@@ -99,7 +100,7 @@ app.get('/api/v1/auth/me', (req, res) => {
   });
 });
 
-app.get('/api/v1/claims', (req, res) => {
+router.get('/claims', (req, res) => {
   res.json({
     success: true,
     data: [
@@ -133,7 +134,7 @@ app.get('/api/v1/claims', (req, res) => {
   });
 });
 
-app.post('/api/v1/claims', (req, res) => {
+router.post('/claims', (req, res) => {
   const claimData = req.body;
   const newClaim = {
     ...claimData,
@@ -144,5 +145,9 @@ app.post('/api/v1/claims', (req, res) => {
   nextClaimId++;
   res.json({ success: true, data: newClaim });
 });
+
+// Apply router to both /api/v1 and /v1 to support both Vercel and Netlify
+app.use('/api/v1', router);
+app.use('/v1', router);
 
 module.exports = app;
